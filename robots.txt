@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://quio.mx/sitemap.xml
