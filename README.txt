@@ -9,3 +9,6 @@ Conserva los documentos legales existentes, archivos originales de verificación
 No sustituye aplicaciones, paneles ni subdominios. Verifica las rutas y los enlaces legales antes de publicar.
 
 V4: imagenes de recompensas y diseno web integradas sin marcos ni recortes.
+
+
+Actualización V5: se corrigió la imagen de la sección QUIO Reseñas para eliminar franjas y recortes visuales.
