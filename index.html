@@ -121,6 +121,34 @@ html[data-quio-type] :is(.intro h2,.intro-heading h2,.service h2,.web-text h2,.c
 html[data-quio-type] .price {font-weight:700;letter-spacing:-.035em;}
 @media(max-width:650px){html[data-quio-type] .hero-content h1{letter-spacing:-.045em;}}
 </style>
+<style>
+/* V14 — lectura cómoda y contacto accesible. */
+:root{--muted:#3f3d49;--line:#dbd7e2}
+.hero-content p{color:#fff}
+.brand-tagline{color:#fff;font-size:13px;font-weight:550}
+.hero-foot{font-size:13px;color:#f1eef3}
+.intro-heading p,.commercial-service .service-copy>p:not(.service-label),.web-text .web-desc{line-height:1.62}
+.index-num{font-size:12px;color:#5430b6}
+.solution-index>a>span:not(.index-num){font-size:16px;line-height:1.45}
+.steps strong{font-size:17px}.steps span{font-size:16px;line-height:1.55}
+.steps li::before{font-size:14px;color:#5430b6}
+.price-detail,.commercial-service .service-copy>.micro{font-size:15px!important;line-height:1.55}
+.price span{font-size:15px;color:#40374e}
+.caption,.pricing-note{font-size:14px;color:#494551;line-height:1.55}
+.web-includes{font-size:17px;line-height:1.6}
+.project-secondary{font-size:15px}
+.faq-group-title{font-size:14px;color:#5430b6}
+.faq-list summary{font-size:17px;line-height:1.5;color:#201b2b}
+.faq-list details p{font-size:17px;line-height:1.65;color:var(--muted)}
+.footer{font-size:14px;color:#e0dce6;padding-bottom:100px}
+.footer-contact{font-size:15px}.footer .club-footer{color:#f0e8ff}
+.wa-float{width:58px;height:58px;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));border:2px solid #fff;background:#16834b;box-shadow:0 4px 18px #14131a40;z-index:30}
+.wa-float svg{width:30px;height:30px}.wa-float:hover{background:#116e3d}
+html{scroll-padding-bottom:88px}
+@media(max-width:850px){.solution-index>a>span:not(.index-num){font-size:14px}}
+@media(max-width:650px){.brand-tagline{font-size:11px}.intro-heading p,.commercial-service .service-copy>p:not(.service-label):not(.micro),.web-text .web-desc{font-size:17px}.faq-list summary,.faq-list details p{font-size:17px}.faq-list details p{padding-right:8px}.solution-index>a>span:not(.index-num){font-size:14px}.wa-float{width:52px;height:52px;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}.wa-float svg{width:28px;height:28px}.footer{padding-bottom:88px}}
+@media(prefers-reduced-motion:reduce){.wa-float{transition:none}.wa-float:hover{transform:none}}
+</style>
 </head><body>
 <a class="skip" href="#contenido">Ir al contenido</a>
 <header class="hero" id="inicio">
