@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="es-MX">
+<html data-quio-type="manrope" lang="es-MX">
 <head>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <title>QUIO | Reseñas de Google, recompensas y diseño web en Hermosillo</title>
@@ -107,6 +107,19 @@
 .faq-group + .faq-group{margin-top:28px}
 .faq-group-title{margin:0;padding:0 0 10px;font-size:13px;line-height:1.45;font-weight:650;color:#6439ce;border-bottom:1px solid var(--line)}
 @media(max-width:600px){.faq-group + .faq-group{margin-top:23px}.faq-group-title{padding-bottom:8px}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;display=swap">
+<style>
+/* Ajuste tipográfico QUIO. Sin cambios al logotipo, contenido ni composición. */
+html[data-quio-type="manrope"] {--quio-font:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;}
+html[data-quio-type="instrument"] {--quio-font:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;}
+html[data-quio-type] body {font-family:var(--quio-font);}
+html[data-quio-type] .hero-content h1 {font-weight:700;letter-spacing:-.045em;}
+html[data-quio-type] :is(.intro h2,.intro-heading h2,.service h2,.web-text h2,.closing h2,.faq-section h2,.project-copy h3){font-weight:700;letter-spacing:-.038em;}
+html[data-quio-type] .price {font-weight:700;letter-spacing:-.035em;}
+@media(max-width:650px){html[data-quio-type] .hero-content h1{letter-spacing:-.045em;}}
 </style>
 </head><body>
 <a class="skip" href="#contenido">Ir al contenido</a>
