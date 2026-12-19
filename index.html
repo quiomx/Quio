@@ -56,8 +56,8 @@ h2{font-size:clamp(36px,4.2vw,58px);text-wrap:balance}
 .nav>a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:#fff;white-space:nowrap}
 .nav>a:hover{text-decoration:underline;text-underline-offset:5px}
 .header-actions{display:flex;align-items:center;gap:10px}
-.account{min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #ffffff78;padding:9px 15px;border-radius:6px;white-space:nowrap;font-size:13px;font-weight:700}
-.account:hover{background:#ffffff20}
+.account{min-height:46px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#352170;border:1px solid #fff;padding:10px 19px;border-radius:6px;white-space:nowrap;font-size:14px;font-weight:700;box-shadow:0 2px 12px #0003;transition:background-color .17s,border-color .17s,color .17s}
+.account:hover{background:#eee8ff;border-color:#eee8ff;color:#352170}
 .menu-toggle{display:none;flex-shrink:0;width:44px;height:44px;align-items:center;justify-content:center;flex-direction:column;gap:4px;background:transparent;border:1px solid #ffffff78;border-radius:6px;cursor:pointer}
 .menu-toggle span{display:block;width:18px;height:2px;background:#fff;border-radius:2px}
 .hero-content{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:40px;padding-bottom:52px}
@@ -128,7 +128,7 @@ figcaption{font-size:13px;line-height:1.5;color:var(--muted)}
 .trial p{font-size:14px;color:#554b64;line-height:1.55}
 .trial p+p{margin-top:5px;font-size:13px}
 .trial strong{font-weight:700;color:#211a2b}
-.plan-note{font-size:12px;color:#554b64;margin-top:18px}
+.plan-note{font-size:12px;line-height:1.55;color:#554b64;max-width:690px;margin:18px auto 0;text-align:center}
 .web-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:10px 40px;align-items:end;margin-bottom:35px}
 .web-heading>.product-name{grid-column:1/-1;margin:0}
 .web-heading h2{font-size:clamp(34px,3.85vw,54px)}
@@ -138,7 +138,7 @@ figcaption{font-size:13px;line-height:1.5;color:var(--muted)}
 .project-preview{position:relative;display:block;background:#f3f0ec;width:100%;height:clamp(260px,33vw,435px);overflow:hidden;border:1px solid #e1dcd5;border-radius:7px;padding:0;cursor:zoom-in}
 .project-preview img{width:100%;height:auto;object-fit:cover;object-position:top}
 .project-zoom{position:absolute;right:10px;bottom:10px;padding:8px 12px;border:1px solid var(--line);background:#fff;color:#5430b8;font-size:13px;font-weight:700;border-radius:5px;line-height:1.3;box-shadow:0 2px 10px #17151c13}
-.project-caption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;padding-top:12px}
+.project-caption{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-top:12px}.project-caption .text-link{align-items:flex-start;padding-top:4px}
 .project-caption strong{display:block;font-size:16px;color:var(--ink);font-weight:700}
 .project-caption span{font-size:13px;display:block;color:var(--muted)}
 .web-offer h3{font-size:25px;letter-spacing:-.02em}
@@ -262,8 +262,8 @@ dialog::backdrop{background:#100e18cf}
   .web-heading h2{margin:10px 0 13px;font-size:clamp(34px,8vw,45px)}
   .web-grid{grid-template-columns:1fr;gap:26px}
   .project-preview{height:clamp(210px,62vw,370px)}
-  .project-caption{gap:2px}
-  .project-caption .text-link{min-height:38px}
+  .project-caption{gap:4px}
+  .project-caption .text-link{min-height:44px}
   .web-offer .btn{width:100%}
   .faq{grid-template-columns:1fr;gap:20px}
   .faq h2{font-size:34px}
