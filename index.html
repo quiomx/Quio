@@ -313,6 +313,23 @@ dialog::backdrop{background:#100e18cf}
 .footer .footer-social{display:inline-flex;min-width:44px;min-height:44px;align-items:center;justify-content:center;border-radius:6px;color:inherit;transition:color .15s,background-color .15s}
 .footer .footer-social:hover{color:#fff;background:#ffffff16}
 .footer .footer-social svg{flex-shrink:0}
+
+/* Entrada suave de contenidos al navegar por la página. */
+@media (prefers-reduced-motion: no-preference) {
+  .quio-scroll-reveal {
+    transition: opacity .65s cubic-bezier(.22,.61,.36,1),
+                transform .65s cubic-bezier(.22,.61,.36,1);
+  }
+  .quio-scroll-pending {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  .quio-scroll-reveal:focus-within {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 </style>
 </head>
 <body>
@@ -532,6 +549,42 @@ document.getElementById('closeProject').addEventListener('click',()=>dialog.clos
  const detail={event:'quio_commercial_click',action,service,location:a.dataset.quioLocation||section||(a.closest('.nav')?'navigation':a.classList.contains('wa-float')?'floating_contact':'other')};
  window.dataLayer=window.dataLayer||[];window.dataLayer.push(detail);window.dispatchEvent(new CustomEvent('quio:commercial-click',{detail}));
 },true)})();
+</script>
+
+<script>
+/* Progressive enhancement: visible by default without JS or reduced motion. */
+(()=>{
+  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  if(motion.matches||!('IntersectionObserver' in window))return;
+  const targets=[...document.querySelectorAll(
+    '.overview .section-heading, .showcase > .solution, .reviews .product-image, '+
+    '.reviews .service-copy, .club-intro .service-copy, .club-intro .club-demo, '+
+    '.pricing-heading, .plans > .plan, .trial, .web-heading, '+
+    '.web-grid > .project, .web-grid > .web-offer, .faq > h2, .faq-list, .footer-cta'
+  )];
+  let observer;
+  const show=el=>{
+    el.classList.remove('quio-scroll-pending');
+    observer?.unobserve(el);
+  };
+  try{
+    observer=new IntersectionObserver(entries=>{
+      for(const entry of entries) if(entry.isIntersecting) show(entry.target);
+    },{rootMargin:'0px 0px 12px 0px',threshold:0});
+    for(const el of targets){
+      if(el.getBoundingClientRect().top<=window.innerHeight+12) continue;
+      observer.observe(el);
+      el.classList.add('quio-scroll-reveal','quio-scroll-pending');
+      el.addEventListener('focusin',()=>show(el),{once:true});
+    }
+    motion.addEventListener?.('change',e=>{
+      if(e.matches){targets.forEach(show);observer.disconnect();}
+    });
+  }catch{
+    targets.forEach(show);
+    observer?.disconnect();
+  }
+})();
 </script>
 </body>
 </html>
