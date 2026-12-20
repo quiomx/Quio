@@ -164,7 +164,7 @@ figcaption{font-size:13px;line-height:1.5;color:var(--muted)}
 .footer-cta p{font-size:16px;color:#d7d3de}
 .footer-inner{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:16px 25px;padding-top:24px;font-size:13px;color:#d7d3de}
 .footer-brand img{width:68px}
-.footer-links{display:flex;flex-wrap:wrap;gap:8px 20px}
+.footer-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px}
 .footer-links a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .wa-float{position:fixed;z-index:15;right:max(17px,env(safe-area-inset-right,0px));bottom:calc(17px + env(safe-area-inset-bottom,0px));width:50px;height:50px;border-radius:50%;background:#16834b;border:2px solid #fff;display:none;place-items:center;color:white;box-shadow:0 4px 16px #17151c2b}
 .wa-float svg{width:27px;height:27px;fill:currentColor}
@@ -305,6 +305,7 @@ dialog::backdrop{background:#100e18cf}
 @media(max-width:700px){.seo-service-link{font-size:12px;min-height:32px;align-self:flex-start;text-align:left;justify-content:flex-start}}
 
 /* Footer social link */
+.footer-links>a{display:inline-flex;align-items:center;min-height:44px}
 .footer-contact-links{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .footer .footer-instagram{display:inline-flex;min-width:44px;min-height:44px;align-items:center;justify-content:center;border-radius:6px;color:inherit;transition:color .15s,background-color .15s}
 .footer .footer-instagram:hover{color:#fff;background:#ffffff16}
