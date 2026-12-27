@@ -1,0 +1,29 @@
+/* QUIO consent UI: deliberately isolated from commercial page styles. */
+.quio-cookie-panel[hidden], .quio-cookie-options[hidden], .quio-cookie-close[hidden] {display:none!important}
+.quio-cookie-panel {position:fixed;z-index:1000;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(460px,calc(100% - 32px));max-height:min(76vh,640px);max-height:min(76dvh,640px);overflow:auto;overscroll-behavior:contain;background:#fff;color:#1c1b24;border:1px solid #e0dde5;border-radius:18px;box-shadow:0 14px 48px #17151c30;padding:22px;font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;text-align:left;line-height:1.5;font-size:14px;}
+.quio-cookie-panel *{box-sizing:border-box}
+.quio-cookie-panel .quio-cookie-title{font-size:19px;line-height:1.25;letter-spacing:-.025em;font-weight:800;margin:0 30px 8px 0;color:#1c1b24}
+.quio-cookie-panel p{margin:0 0 10px;color:#514e59;font-size:14px;line-height:1.55}
+.quio-cookie-panel a{color:#5430b8;text-decoration:underline;text-underline-offset:3px;font-weight:650}
+.quio-cookie-panel button{font:inherit;cursor:pointer;line-height:1.25}
+.quio-cookie-panel button:focus-visible,.quio-cookie-panel a:focus-visible,.quio-cookie-panel input:focus-visible{outline:3px solid #9b7af4;outline-offset:3px}
+.quio-cookie-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0 0}
+.quio-cookie-panel .quio-cookie-button{min-height:44px;border:1px solid #6136de;border-radius:10px;padding:11px 10px;font-weight:750;background:#6136de;color:#fff;white-space:normal}
+.quio-cookie-panel .quio-cookie-button:hover{background:#4e28c5}
+.quio-cookie-panel .quio-cookie-secondary{background:#fff;color:#5430b8;border-color:#b9a8ef}
+.quio-cookie-panel .quio-cookie-secondary:hover{background:#f2eefb}
+.quio-cookie-panel .quio-cookie-configure{display:block;width:100%;background:none;border:0;color:#5430b8;text-decoration:underline;text-underline-offset:3px;font-weight:700;min-height:40px;margin:5px 0 -7px}
+.quio-cookie-options{margin-top:13px;border-top:1px solid #e0dde5;padding-top:12px}
+.quio-cookie-setting{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;padding:10px 0}
+.quio-cookie-setting strong{display:block;font-size:14px;font-weight:750}
+.quio-cookie-setting small{display:block;color:#514e59;line-height:1.45;font-size:12px;margin-top:4px}
+.quio-cookie-setting input{accent-color:#6136de;width:21px;height:21px;margin:3px 0 0;flex:0 0 auto}
+.quio-cookie-required{white-space:nowrap;font-size:11px;font-weight:750;color:#53645a;background:#eef4ef;border-radius:6px;padding:5px 7px}
+.quio-cookie-panel .quio-cookie-save{width:100%}
+.quio-cookie-panel .quio-cookie-close{position:absolute;top:10px;right:10px;width:36px;height:36px;display:grid;place-items:center;background:none;border:0;color:#514e59;border-radius:8px;font-size:24px}
+.quio-cookie-panel .quio-cookie-close:hover{background:#f2eefb}
+.quio-cookie-open .wa-float{bottom:calc(var(--quio-cookie-lift,0px) + max(18px,env(safe-area-inset-bottom,0px)))}
+@media(min-width:600px){.quio-cookie-open .wa-float{bottom:calc(18px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:599px){.quio-cookie-panel{left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));width:auto;padding:16px;border-radius:15px}.quio-cookie-panel .quio-cookie-title{font-size:18px}.quio-cookie-panel p{font-size:13px}.quio-cookie-actions{gap:8px;margin-top:12px}.quio-cookie-panel .quio-cookie-button{font-size:13px}}
+@media(max-width:320px){.quio-cookie-actions{grid-template-columns:1fr}}
+@media print{.quio-cookie-panel{display:none!important}}

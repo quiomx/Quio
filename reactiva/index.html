@@ -7,7 +7,7 @@
 <meta name="twitter:description" content="Identifica cuándo toca el próximo servicio, contacta a tus clientes por WhatsApp y recupera oportunidades. Prueba 7 días gratis, sin tarjeta.">
 <meta name="twitter:image" content="https://quio.mx/og-quio.jpg">
 <meta name="twitter:image:alt" content="Soluciones QUIO para reseñas, recompensas y seguimiento de clientes.">
-</head><body class="reactiva" data-quio-service="reactiva"><a class="skip" href="#contenido">Ir al contenido</a><header class="site-header" id="inicio"><div class="header wrap">
+<link rel="stylesheet" href="/cookie-preferences.css?v=20261226"><script src="/cookie-preferences.js?v=20261226"></script></head><body class="reactiva" data-quio-service="reactiva"><a class="skip" href="#contenido">Ir al contenido</a><header class="site-header" id="inicio"><div class="header wrap">
     <a class="brand" href="/" aria-label="QUIO, Conecta mejor. Inicio"><img src="/assets/quio-seo/logo-blanco.png" width="611" height="299" alt="QUIO"><span>Conecta mejor</span></a>
     <nav id="navegacion" class="nav" aria-label="Navegación principal"><a href="/resenas-google/" data-quio-action="service_view" data-quio-service="resenas" data-quio-location="navigation">Reseñas</a><a href="/recompensas/" data-quio-action="service_view" data-quio-service="club" data-quio-location="navigation">Recompensas</a><a href="/reactiva/" aria-current="page" data-quio-action="service_view" data-quio-service="reactiva" data-quio-location="navigation">Reactiva</a><a href="#contacto">Contacto</a></nav>
     <div class="header-actions">
@@ -44,7 +44,7 @@
   <div class="wrap">
     <div class="footer-cta"><div><h2>¿No sabes cuál elegir?</h2><p>Cuéntanos qué tipo de negocio tienes y te ayudamos a elegir por WhatsApp.</p></div><a class="btn" href="https://wa.me/526621997803?text=%C2%A1Hola!%20Me%20interesa%20conocer%20c%C3%B3mo%20QUIO%20puede%20ayudar%20a%20mi%20negocio." target="_blank" rel="noopener noreferrer" data-quio-location="footer">Escríbenos por WhatsApp</a></div>
     <div class="footer-inner"><a class="brand footer-brand" href="/" aria-label="QUIO, volver al inicio"><img src="/assets/quio-seo/logo-blanco.png" width="611" height="299" alt="QUIO"></a><span>Hermosillo, Sonora, México</span><div class="footer-links"><span class="footer-contact-links"><a href="mailto:hola@quio.mx">hola@quio.mx</a><span class="footer-social-links"><a class="footer-social" href="https://www.instagram.com/somosquio/" target="_blank" rel="noopener noreferrer" aria-label="QUIO en Instagram (@somosquio)" title="QUIO en Instagram"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.6" cy="6.7" r=".8" fill="currentColor" stroke="none"/></svg></a><a class="footer-social" href="https://www.facebook.com/somosquio/" target="_blank" rel="noopener noreferrer" aria-label="QUIO en Facebook (@somosquio)" title="QUIO en Facebook"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></span></span><a href="https://recompensas.quio.mx/#acceso" data-quio-location="footer">Acceso Recompensas</a><a href="https://reactiva.quio.mx/acceso/" data-quio-action="account_access" data-quio-service="reactiva" data-quio-location="footer">Acceso Reactiva</a><a href="#preguntas">Preguntas frecuentes</a></div><span>© <span id="year">2026</span> QUIO</span></div>
-  <nav class="footer-legal" aria-label="Información legal"><a href="/privacidad/">Aviso de privacidad</a><a href="/terminos/">Términos y condiciones</a></nav></div>
+  <nav class="footer-legal" aria-label="Información legal"><a href="/privacidad/">Aviso de privacidad</a><a href="/terminos/">Términos y condiciones</a><a href="/cookies/">Política de cookies</a><a href="/cookies/#preferencias" data-quio-cookie-settings>Preferencias de cookies</a></nav></div>
 </footer>
 
 <a class="wa-float" data-quio-action="whatsapp_click" data-quio-service="reactiva" data-quio-location="floating_contact" href="https://wa.me/526621997803?text=%C2%A1Hola!%20Me%20interesa%20conocer%20QUIO%20Reactiva%20para%20dar%20seguimiento%20a%20mis%20clientes." aria-label="Contactar a QUIO por WhatsApp" title="Contactar a QUIO por WhatsApp" target="_blank" rel="noopener noreferrer">
@@ -66,7 +66,8 @@ const accountMenu=document.querySelector('.account-menu');document.addEventListe
 <script>
 /* Local commercial event queue; no third-party analytics loaded. */
 (()=>{document.addEventListener('click',e=>{
-const a=e.target.closest?.('a');if(!a)return;
+ if(!window.quioConsent?.allows('analytics'))return;
+ const a=e.target.closest?.('a');if(!a)return;
 const href=a.getAttribute('href')||'', product=document.body.dataset.quioService||'general';
 const routes={'/resenas-google/':'resenas','/recompensas/':'club','/reactiva/':'reactiva'};
 const service=a.dataset.quioService||routes[href]||(href.startsWith('https://buy.stripe.com/')?'resenas':href.startsWith('https://recompensas.quio.mx/')?'club':href.startsWith('https://reactiva.quio.mx/')?'reactiva':product);
