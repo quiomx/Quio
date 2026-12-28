@@ -68,14 +68,43 @@ document.querySelectorAll('.jobs button').forEach(b=>b.addEventListener('click',
  document.querySelectorAll('.jobs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
  calcReact();track('demo_editada')
 }))
+function rewardMath(g){
+ const ok=valid('goal')
+ $('rewardName').textContent=v('prize')||'Tu premio'
+ $('rewardCount').textContent=ok?g+' sellos por premio':'Elige de 2 a 20 sellos'
+ $('lessGoal').disabled=ok&&g<=2
+ $('moreGoal').disabled=ok&&g>=20
+ const ready=ok&&valid('unitMargin','gift')
+ const box=$('profit')
+ box.classList.toggle('incomplete',!ready)
+ if(!ready){
+  $('rewardBefore').textContent=!ok?'Ajusta los sellos con los botones de arriba.':'Revisa los importes. Usa hasta dos decimales y un costo de premio de cero o más.'
+  return
+ }
+ const gross=Math.round(n('unitMargin')*100)*g,cost=Math.round(n('gift')*100),left=gross-cost
+ const money=c=>(c/100).toLocaleString('es-MX',{style:'currency',currency:'MXN',minimumFractionDigits:c%100?2:0})
+ $('rewardBefore').textContent=g+' compras × '+money(gross/g)+' = '+money(gross)+' antes del premio'
+ $('rewardCost').textContent=money(cost)
+ $('rewardLeft').textContent=money(Math.abs(left))
+ $('rewardLabel').textContent=left<0?'Pierdes':left===0?'Te quedan':left===100?'Te queda':'Te quedan'
+ box.classList.toggle('loss',left<=0)
+ box.querySelector('.rewardBar').hidden=gross<=0
+ box.querySelector('i').style.width=(gross>0?Math.min(100,cost*100/gross):0)+'%'
+ const avg=Math.round(cost/g)
+ $('perSale').textContent=left<0?'El premio no se cubre con estas compras. Revisa tus costos.':left===0?'El premio consume todo lo que te dejan las compras.':cost===0?'Este premio no tiene costo directo.':avg===0?'El premio cuesta menos de $0.01 por compra.':'El premio te cuesta '+(cost%g?'aprox. ':'')+money(avg)+' por compra.'
+}
+for(const id of ['lessGoal','moreGoal'])$(id)?.addEventListener('click',()=>{
+ const old=n('goal')
+ $('goal').value=valid('goal')?old+(id==='moreGoal'?1:-1):10
+ card(true);track('demo_editada')
+})
 function card(reset=false){
  if(reset)count=0
  const g=n('goal'),ok=valid('goal')&&v('shop').length>=2&&v('prize')
  document.querySelector('[data-do=stamp]').disabled=!ok
  document.querySelector('[data-do=stamp]').textContent=count===g?'Canjear premio de prueba':'Agregar sello de prueba'
  $('ticket').innerHTML=ok?'<strong>'+esc(v('shop'))+'</strong><div class="row">'+Array.from({length:g},(_,k)=>'<span class="dot '+(k<count?'yes':'')+'">'+(k<count?'✓':'')+'</span>').join('')+'</div>'+count+' de '+g+' · '+(count===g?'¡Premio listo! ':'')+esc(v('prize')):'Escribe tu negocio, el premio y una meta de 2 a 20 sellos.'
- const gross=Math.round((n('ticketPrice')-n('variable'))*100)*g/100,net=gross-n('gift')
- $('profit').textContent=valid('goal','ticketPrice','variable','gift')?mx(gross)+' de margen antes del premio. '+mx(net)+' después del premio por cada '+g+' compras. Antes de mensualidad y gastos fijos. '+(net<=0?'Revisa tu premio o tu meta.':'Las compras pueden incluir visitas que ya ocurrían.'):'Revisa la meta y los costos.'
+ rewardMath(g)
  const k=valid('stores','users','customers')?[[1,2,500],[1,8,1500],[2,15,3000]].findIndex(a=>a.every((x,j)=>x>=n(['stores','users','customers'][j]))):-2
  plan=['Inicial','Profesional','Avanzado'][k]||''
  $('recommend').textContent=k===-2?'Usa cantidades enteras positivas.':plan?'Por capacidad te conviene el plan '+plan+'.':'Tus necesidades superan estos planes. Consulta con QUIO antes de contratar.'
@@ -152,7 +181,10 @@ document.addEventListener('input',e=>{
  if(!e.target.closest('main'))return
  if(!e.target.dataset.touched){track('demo_editada');e.target.dataset.touched='1'}
  if(i===1)calcReact()
- if(i===2){if(e.target.id==='kind')$('prize').value=rewards[e.target.selectedIndex];card(['kind','goal','prize','shop'].includes(e.target.id))}
+ if(i===2){
+ if(['ticketPrice','variable'].includes(e.target.id))$('unitMargin').value=valid('ticketPrice','variable')?(Math.round(n('ticketPrice')*100)-Math.round(n('variable')*100))/100:''
+ if(e.target.id==='unitMargin'){$('helpMargin').open=false;$('ticketPrice').value='';$('variable').value=''}
+ if(e.target.id==='kind')$('prize').value=rewards[e.target.selectedIndex];card(['kind','goal','prize','shop'].includes(e.target.id))}
  if(i===3){link='';$('plate').hidden=false;$('qr').innerHTML=''}
 })
 document.addEventListener('click',e=>{
@@ -179,7 +211,7 @@ init()
 function updateBar(){
  const bar=document.querySelector('.bar'), hero=document.querySelector('.top .actions')
  if(!bar||!hero)return
- let other=[...document.querySelectorAll('.plan .btn, .band .btn, .tool [data-do=buy1]')].some(b=>{let rect=b.getBoundingClientRect();return rect.bottom>0&&rect.top<innerHeight})
+ let other=[...document.querySelectorAll('.plan .btn, .band .btn, .tool [data-do=buy1], .tool [data-do=next]')].some(b=>{let rect=b.getBoundingClientRect();return rect.bottom>0&&rect.top<innerHeight})
  bar.classList.toggle('show',hero.getBoundingClientRect().bottom<0&&!other&&document.querySelector(".last").getBoundingClientRect().top>innerHeight)
 }
 window.addEventListener('scroll',updateBar,{passive:true})
