@@ -91,7 +91,7 @@ function rewardMath(g){
  box.querySelector('.rewardBar').hidden=gross<=0
  box.querySelector('i').style.width=(gross>0?Math.min(100,cost*100/gross):0)+'%'
  const avg=Math.round(cost/g)
- $('perSale').textContent=left<0?'El premio no se cubre con estas compras. Revisa tus costos.':left===0?'El premio consume todo lo que te dejan las compras.':cost===0?'Este premio no tiene costo directo.':avg===0?'El premio cuesta menos de $0.01 por compra.':'El premio te cuesta '+(cost%g?'aprox. ':'')+money(avg)+' por compra.'
+ $('perSale').textContent=left<0?'El premio no se cubre con estas compras. Revisa tus costos.':left===0?'El premio consume todo lo que te dejan las compras.':cost===0?'Este premio no tiene costo directo.':avg===0?'El premio cuesta menos de $0.01 por compra.':'Destinas '+(cost%g?'aprox. ':'')+money(avg)+' por venta al premio.'
 }
 for(const id of ['lessGoal','moreGoal'])$(id)?.addEventListener('click',()=>{
  const old=n('goal')
@@ -108,7 +108,7 @@ function card(reset=false){
  const k=valid('stores','users','customers')?[[1,2,500],[1,8,1500],[2,15,3000]].findIndex(a=>a.every((x,j)=>x>=n(['stores','users','customers'][j]))):-2
  plan=['Inicial','Profesional','Avanzado'][k]||''
  $('recommend').textContent=k===-2?'Usa cantidades enteras positivas.':plan?'Por capacidad te conviene el plan '+plan+'.':'Tus necesidades superan estos planes. Consulta con QUIO antes de contratar.'
- document.querySelectorAll('.plan').forEach((x,j)=>x.classList.toggle('selected',k===j))
+
 }
 function qr(){
  link=''
@@ -182,8 +182,6 @@ document.addEventListener('input',e=>{
  if(!e.target.dataset.touched){track('demo_editada');e.target.dataset.touched='1'}
  if(i===1)calcReact()
  if(i===2){
- if(['ticketPrice','variable'].includes(e.target.id))$('unitMargin').value=valid('ticketPrice','variable')?(Math.round(n('ticketPrice')*100)-Math.round(n('variable')*100))/100:''
- if(e.target.id==='unitMargin'){$('helpMargin').open=false;$('ticketPrice').value='';$('variable').value=''}
  if(e.target.id==='kind')$('prize').value=rewards[e.target.selectedIndex];card(['kind','goal','prize','shop'].includes(e.target.id))}
  if(i===3){link='';$('plate').hidden=false;$('qr').innerHTML=''}
 })
