@@ -172,3 +172,10 @@ button.wa-fab{display:grid;place-items:center;position:fixed;width:48px;height:4
 body.quio-cookie-open button.wa-fab,body:has(dialog[open]) button.wa-fab{display:none}
 @media(max-width:760px){body:has(.bar.show) button.wa-fab{bottom:calc(78px + env(safe-area-inset-bottom))}button.wa-fab{right:10px}footer{padding-bottom:78px}}
 .intro p{margin-bottom:24px}
+
+.whyGoogle{max-width:800px;margin-bottom:44px;border-left:4px solid #6837d6;padding-left:22px}.whyGoogle h2{margin:0 0 12px}.whyGoogle p{max-width:68ch;color:#484358;line-height:1.6;margin:8px 0}
+.estimate .moneyField{position:relative}.moneyField span{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:20px;color:#655d77}.moneyField #avgFee{margin:0;padding:10px 10px 10px 36px;font-size:21px;font-weight:750;width:100%}
+.simTitle{font-size:14px;font-weight:750;margin:18px 0 8px}.jobs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.jobs button{min-height:46px;font-size:17px;font-weight:800;color:#39286a;background:#f5f2fc;border:1px solid #ded8ef;border-radius:12px}.jobs button[aria-pressed=true]{color:white;background:#572bc9;border-color:#572bc9}
+.scenario{background:linear-gradient(118deg,#191430,#362065);border-radius:18px;margin:20px 0 12px;color:#f3efff;padding:22px;font-size:14px}.scenario #result strong{display:block;color:#baf8d9;font-size:clamp(28px,5vw,42px);line-height:1.22;letter-spacing:-.04em;font-weight:800;overflow-wrap:anywhere}.simTrack{height:10px;background:#ffffff20;border-radius:12px;overflow:hidden;margin-top:9px}.simTrack i{display:block;background:#9bf4c8;border-radius:inherit;height:100%;transition:width .36s ease}.simTrack:last-child i{background:#cfbaff}.simPrice{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.simPrice b{color:#fff;font-size:16px}
+@media(prefers-reduced-motion:reduce){.simTrack i{transition:none}}
+@media(max-width:480px){.scenario{padding:16px}.whyGoogle{padding-left:15px;margin-bottom:34px}}

@@ -1,7 +1,7 @@
 const preview=false;
 const $=id=>document.getElementById(id),v=id=>$(id).value.trim(),valid=(...ids)=>ids.every(x=>$(x).checkValidity()),n=id=>Number(v(id)),mx=x=>x.toLocaleString('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:2,minimumFractionDigits:0}),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const names=['QUIO','Reactiva','Recompensas','Reseñas'],routes=['','reactiva','recompensas','resenas-google'],targets=['','https://reactiva.quio.mx/acceso/?prueba=1','https://recompensas.quio.mx/#prueba','https://buy.stripe.com/5kQ7sMetv44zdinfTCenS00'],trials=['','Preparar mi primer seguimiento','Crear mi cuenta','Continuar al pago'],rewards=['Un café gratis','Arreglo de barba','Tratamiento de cortesía','Una pieza de pan','Aspirado de cortesía','Un postre','Premio especial'],D=$('dialog'),historyLog=[]
-let i=0,count=0,example=0,plan='',link='',calc='',steps=0
+let i=0,count=0,example=0,plan='',link='',steps=0
 let journey, sent=new Set()
 function clearJourney(){
  journey=null;sent.clear()
@@ -50,12 +50,24 @@ const btn=(k,l)=>'<button class="btn" data-do="'+k+'">'+l+'</button>'
 function modal(h,b){D.innerHTML='<button class="x" aria-label="Cerrar" data-do="close">×</button><small>'+(preview?'Vista previa · Sin envíos ni cargos':'QUIO')+'</small><h2>'+h+'</h2>'+b;if(!D.open)D.showModal();D.scrollTop=0}
 function dest(url,title){if(preview)modal(title,'<p>En la versión publicada se abriría '+esc(new URL(url,location.href).hostname||'QUIO')+'. En esta prueba te quedas aquí.</p>'+btn('close','Volver'));else location.href=url}
 function calcReact(){
- calc=''
- if(!valid('margin')){$('result').textContent='Escribe un importe mayor que cero, con hasta dos decimales.';return}
- const m=Math.round(n('margin')*100),min=Math.ceil(39900/m)
- calc=min+' servicio'+(min===1?'':'s')+' extra al mes'
- $('result').innerHTML='<strong>'+calc+'</strong>'+min+' × '+mx(m/100)+' = '+mx(min*m/100)+'. Después de pagar Reactiva te quedan '+mx((min*m-39900)/100)+'.'
+ const cents=Math.round(n('avgFee')*100),jobs=Number(document.querySelector('.jobs [aria-pressed=true]').textContent)
+ const ok=valid('avgFee')&&cents>0
+ $('bars').hidden=!ok
+ $('breakEven').textContent=''
+
+ if(!ok){$('result').textContent='Escribe un precio mayor que cero, con hasta dos decimales.';return}
+ const total=cents*jobs,base=Math.max(total,39900)
+ const each=Math.ceil(39900/jobs)
+ $('breakEven').innerHTML=total<39900?'Con esas ventas aún faltan <b>'+mx((39900-total)/100)+'</b> para igualar la mensualidad, antes de descontar tus costos.':'Para cubrir Reactiva, '+(jobs===1?'ese servicio':'cada servicio')+' debe dejarte al menos <b>'+(each/100).toLocaleString('es-MX',{style:'currency',currency:'MXN',minimumFractionDigits:each%100?2:0})+'</b> después de tus costos.'
+ const bars=$('bars').querySelectorAll('i')
+ bars[0].style.width=(100*total/base)+'%'
+ bars[1].style.width=(100*39900/base)+'%'
+ $('result').innerHTML='<span>'+jobs+(jobs===1?' servicio':' servicios')+' de '+mx(cents/100)+'</span><strong>'+mx(total/100)+'</strong> en ventas adicionales'
 }
+document.querySelectorAll('.jobs button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.jobs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+ calcReact();track('demo_editada')
+}))
 function card(reset=false){
  if(reset)count=0
  const g=n('goal'),ok=valid('goal')&&v('shop').length>=2&&v('prize')
@@ -112,7 +124,6 @@ function action(k){
  case 'branch':example++;$('branch').textContent='Centro · '+Math.ceil(example/2)+' + Norte · '+Math.floor(example/2)+' = '+example+' en la misma tarjeta';D.querySelector('[data-do=branch]').textContent='Sumar en sucursal '+(example%2?'Norte':'Centro');break
  case 'qr':qr();break
  case 'download':save($('canvas').toDataURL(),'QUIO-QR.png');break
- case 'tap':modal('Al acercar el celular','<p>Ejemplo · El teléfono detecta el enlace. El cliente lo abre y Google le permite compartir su experiencia. Puede necesitar iniciar sesión.</p><p>'+(link?esc(link):'Genera tu QR para probar el destino con tu celular.')+'</p>'+btn('close','Probar mi enlace'));break
  case 'msg':modal('Mensaje de ejemplo','<p>Hola, Ana. Ya pasaron cuatro semanas desde el último baño de Luna. ¿Te comparto los horarios que tenemos esta semana?</p><p>En Reactiva tú revisas y envías el mensaje por WhatsApp.</p>'+btn('appt','Simular que agendó'));break
  case 'appt':modal('Cita de ejemplo agendada','<p>El servicio se registra como realizado cuando atiendes a Luna. Una cita todavía no es una venta.</p>'+btn('next','Probar Reactiva'));break
  case 'print':{
