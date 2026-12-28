@@ -134,7 +134,7 @@ async function guidePDF(){
  const shop=v('shop'),prize=v('prize'),goal=n('goal'),label=b.textContent
  b.disabled=true;b.textContent='Preparando PDF…'
  try{
-  const r=await fetch('/assets/ventas-b/mostrador-v1.json')
+  const r=await fetch('/assets/ventas-b/mostrador-v2.json')
   if(!r.ok)throw Error()
   const {pdf,chars,font}=await r.json()
   function field(text,x,y,w,size){
@@ -148,7 +148,7 @@ async function guidePDF(){
   if(start<0||draw.length>2048)throw Error()
   const raw=base.slice(0,start)+draw.padEnd(2048,' ')+base.slice(start+2048)
   const url=URL.createObjectURL(new Blob([Uint8Array.from(raw,c=>c.charCodeAt(0))],{type:'application/pdf'}))
-  save(url,'QUIO-Recompensas-Guia-de-mostrador.pdf')
+  save(url,'QUIO-Recompensas-Manual-de-operacion.pdf')
   setTimeout(()=>URL.revokeObjectURL(url),60000)
  }catch{modal('No se pudo preparar el PDF','<p>Verifica tu conexión y vuelve a intentar la descarga.</p>'+btn('close','Cerrar'))}
  finally{b.disabled=false;b.textContent=label}
