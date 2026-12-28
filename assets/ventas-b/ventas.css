@@ -161,3 +161,9 @@ footer#contacto .legal{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;mar
 @media(max-width:720px){.scene{margin-top:0}.intro .gold{position:relative;z-index:1}}
 @media(min-width:761px){footer .links summary{pointer-events:none}}
 #dismiss:hover{text-decoration:none}
+
+.wa-fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));background:#007e54;color:white;border:2px solid white;border-radius:40px;padding:12px 18px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 18px #10182830;z-index:39;font-size:14px;font-weight:700;cursor:pointer}
+.wa-fab svg{width:26px;height:26px}.wa-fab:hover{background:#006b46}.talk svg,.wa-fab svg{fill:currentColor;stroke:none}
+.quio-cookie-open .wa-fab,body:has(dialog[open],.sign[open]) .wa-fab,.wa-fab[hidden]{display:none}
+@media(max-width:900px){.wa-fab{right:12px;padding:11px;bottom:calc(14px + env(safe-area-inset-bottom))}.wa-fab span{display:none}body:has(.bar.show) .wa-fab{bottom:calc(90px + env(safe-area-inset-bottom))}}
+.guide .examples{text-align:left;margin:24px auto 0;max-width:1100px}.examples .box{display:block;color:#38324c;text-decoration:none;line-height:1.55;background:white}.examples .box:hover{border-color:#6946c5}.examples .box h3{margin:8px 0;color:#221a35}.examples h3:after{content:" ↗";color:#603cc3}

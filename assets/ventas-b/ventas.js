@@ -2,7 +2,54 @@ const preview=false;
 const $=id=>document.getElementById(id),v=id=>$(id).value.trim(),valid=(...ids)=>ids.every(x=>$(x).checkValidity()),n=id=>Number(v(id)),mx=x=>x.toLocaleString('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:2,minimumFractionDigits:0}),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const names=['QUIO','Reactiva','Recompensas','Reseñas'],routes=['','reactiva','recompensas','resenas-google'],targets=['','https://reactiva.quio.mx/acceso/?prueba=1','https://recompensas.quio.mx/#prueba','https://buy.stripe.com/5kQ7sMetv44zdinfTCenS00'],trials=['','Preparar mi primer seguimiento','Crear mi cuenta','Continuar al pago'],rewards=['Un café gratis','Arreglo de barba','Tratamiento de cortesía','Una pieza de pan','Aspirado de cortesía','Un postre','Premio especial'],D=$('dialog'),historyLog=[]
 let i=0,count=0,example=0,plan='',link='',calc='',steps=0
+let journey, sent=new Set()
+function clearJourney(){
+ journey=null;sent.clear()
+ try{sessionStorage.removeItem('quio_visit');for(const p of [1,2])document.cookie='quio_r'+p+'=;Max-Age=0;Path=/;Domain=quio.mx;Secure;SameSite=Lax'}catch{}
+}
+function meter(p,step){
+ try{
+ if(!window.quioConsent?.allows('analytics')||preview)return
+ if(!journey)journey=JSON.parse(sessionStorage.getItem('quio_visit')||'null')
+ if(!journey||Date.now()-journey.t>1800000){
+ let u=new URLSearchParams(location.search),source=u.get('utm_source')|| (u.has('gclid')?'google':u.has('fbclid')?'facebook':document.referrer?new URL(document.referrer).hostname:'')
+ let channel=/instagram|^ig$/i.test(source)?'Instagram':/facebook|^fb$|^meta$/i.test(source)?'Facebook':/google/i.test(source)?'Google':/whatsapp|wa.me|^wa$/i.test(source)?'WhatsApp':/tiktok/i.test(source)?'TikTok':source&&!/quio\.mx$/.test(source)?'Otros':'Directo o desconocido'
+ journey={id:crypto.randomUUID(),channel,t:Date.now()};sent.clear()
+ }
+ journey.t=Date.now();sessionStorage.setItem('quio_visit',JSON.stringify(journey))
+ if(!sent.has(p+step)){
+ sent.add(p+step)
+ fetch('https://ytxixruphgkgmgacmbnw.supabase.co/functions/v1/quio-conversiones',{method:'POST',body:JSON.stringify({id:journey.id,channel:journey.channel,p,step}),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>sent.delete(p+step))
+ }
+ return journey.id
+ }catch{}
+}
+window.addEventListener('quio:consent-change',e=>{if(e.detail.analytics)meter(i,'vista');else clearJourney()})
+function outbound(p){
+ let url=targets[p]
+ try{
+ let id=meter(p,'salida')
+ if(id&&p===3)return url+'?client_reference_id='+id
+ if(id)document.cookie='quio_r'+p+'='+id+';Path=/;Domain=quio.mx;Secure;SameSite=Lax;Max-Age=1800'
+ }catch{}
+ return url
+}
+function fab(){
+ const f=document.querySelector('.wa-fab')
+ if(!f)return
+ f.hidden=false
+ const a=f.getBoundingClientRect();if(!a.width)return
+ f.hidden=[...document.querySelectorAll('main button,main input,main a,footer,.bar.show')].some(x=>{if(x.matches('.screen,.offer a:not(.btn),.pick'))return false;let b=x.getBoundingClientRect();return b.right>a.left-3&&b.bottom>a.top-3&&b.top<a.bottom+3&&b.left<a.right+3})
+}
+for(let e of ['scroll','resize','load','quio:consent-change'])window.addEventListener(e,()=>requestAnimationFrame(fab),{passive:true})
+
 function track(event){
+ if(event==='vista')meter(i,'vista')
+ if(['plan199','plan399','plan699','buy1','buy3'].includes(event))meter(event==='buy1'?1:event==='buy3'?3:2,'intencion')
+ if(['send','floatwa'].includes(event))meter(i,'whatsapp')
+ if(['demo_editada','qr_generado','stamp','msg'].includes(event))meter(i,'demo')
+ if(event==='video_inicio')meter(i,'video')
+
  const record={event:'quio_commercial_click',action:event,service:names[i],location:'ventas'}
  for(const key of ['utm_source','utm_campaign','utm_medium']){const val=new URLSearchParams(location.search).get(key);if(val&&/^[a-z0-9_-]{1,60}$/i.test(val))record[key]=val}
  if(preview)historyLog.push(names[i]+' · '+event)
@@ -13,11 +60,10 @@ function modal(h,b){D.innerHTML='<button class="x" aria-label="Cerrar" data-do="
 function dest(url,title){if(preview)modal(title,'<p>En la versión publicada se abriría '+esc(new URL(url,location.href).hostname||'QUIO')+'. En esta prueba te quedas aquí.</p>'+btn('close','Volver'));else location.href=url}
 function calcReact(){
  calc=''
- const margin=Math.round((n('sale')-n('cost'))*100),extra=n('add'),min=Math.ceil(39900/margin)
- let msg=!valid('sale','cost','due','add')?'Revisa los importes y usa cantidades enteras para clientes y servicios.':extra>n('due')?'Para este ejemplo usa hasta un servicio adicional por cliente pendiente.':margin<=0?'Con ese costo, cada venta deja cero o una pérdida. Ninguna cantidad cubre la mensualidad.':''
- if(msg){$('result').textContent=msg;return}
- calc=min+' servicio'+(min===1?'':'s')+' al mes'
- $('result').innerHTML='<strong>'+calc+'</strong>para cubrir $399 con '+mx(margin/100)+' de margen por servicio.<p>'+(min>n('due')?'Con esta cartera no alcanzas a cubrir la mensualidad. ':'')+'Con '+extra+' extra te quedan <b>'+mx(extra*margin/100-399)+'</b> después de QUIO.</p>'
+ if(!valid('margin')){$('result').textContent='Escribe un importe mayor que cero, con hasta dos decimales.';return}
+ const m=Math.round(n('margin')*100),min=Math.ceil(39900/m)
+ calc=min+' servicio'+(min===1?'':'s')+' extra al mes'
+ $('result').innerHTML='<strong>'+calc+'</strong>'+min+' × '+mx(m/100)+' = '+mx(min*m/100)+'. Después de pagar Reactiva te quedan '+mx((min*m-39900)/100)+'.'
 }
 function card(reset=false){
  if(reset)count=0
@@ -53,7 +99,7 @@ function kit(){
  save('data:text/plain;charset=utf-8,'+encodeURIComponent('QUIO '+names[i]+' · Guía de mostrador\n\n'+content),'QUIO-'+names[i]+'.txt')
 }
 function chat(start=false){
- let message=start?'Hola, ¿hay lugar para el arranque guiado de QUIO Reactiva?':['Hola, quiero elegir la herramienta de QUIO para mi negocio.','Hola, me interesa Reactiva por $399 al mes. '+(calc?'Mi punto de equilibrio es de '+calc+'. ':'')+'¿Cómo cargo a mis primeros clientes?','Hola, quiero probar Recompensas. '+(plan?'Me interesa el plan '+plan+'. ':'')+'¿Cómo activo mi tarjeta?','Hola, me interesa la placa de $499. ¿Tienen disponibilidad y qué día entregan en mi colonia de Hermosillo?'][i]
+ let message=start?'Hola, ¿hay lugar para el arranque guiado de QUIO Reactiva?':['Hola, quiero elegir la herramienta de QUIO para mi negocio.','Hola, me interesa Reactiva por $399 al mes. '+'¿Cómo cargo a mis primeros clientes?','Hola, quiero probar Recompensas. '+(plan?'Me interesa el plan '+plan+'. ':'')+'¿Cómo activo mi tarjeta?','Hola, me interesa la placa de $499. ¿Tienen disponibilidad y qué día entregan en mi colonia de Hermosillo?'][i]
  modal('Tu mensaje para QUIO','<textarea aria-label="Mensaje para QUIO" id="draft">'+message+'</textarea><p>Podrás revisarlo antes de enviarlo.</p>'+btn('send',preview?'Simular apertura de WhatsApp':'Abrir WhatsApp'))
 }
 function review(){
@@ -68,6 +114,7 @@ function action(k){
  case 'login1':dest('https://reactiva.quio.mx/acceso/','Acceso a Reactiva');break
  case 'login2':dest('https://recompensas.quio.mx/#acceso','Acceso a Recompensas');break
  case 'start':case 'wa':chat(k==='start');break
+ case 'floatwa':dest('https://wa.me/526621997803?text='+encodeURIComponent(['Hola, ¿qué herramienta de QUIO me recomiendan para mi negocio?','Hola, quiero probar Reactiva. ¿Cómo importo a mis clientes?','Hola, ¿qué plan de Recompensas me conviene para mi negocio?','Hola, me interesa la placa de $499. ¿Hay disponibilidad en Hermosillo?'][i]),'WhatsApp de QUIO');break
  case 'send':dest('https://wa.me/526621997803?text='+encodeURIComponent(v('draft')),'WhatsApp de QUIO');break
  case 'stamp':if(count===n('goal')){count=0;modal('Premio canjeado','<p>Así comienza una nueva tarjeta de prueba.</p>'+btn('close','Volver a mi tarjeta'))}else count++;card();break
  case 'branches':example=0;modal('Un programa en dos sucursales','<p>Ejemplo del plan Avanzado. Tu cliente compra en ambas sucursales con la misma tarjeta.</p><div class="result" id="branch">0 sellos</div>'+btn('branch','Sumar en sucursal Centro'));break
@@ -81,13 +128,13 @@ function action(k){
  const text=['','Registra tu servicio para que podamos recordarte cuándo toca volver.','Suma un sello por cada compra que cumpla las condiciones. Pregunta en caja cómo recibir tu tarjeta por WhatsApp.','¿Cómo te fue? Acerca tu celular o escanea la placa para contar tu experiencia en Google.'][i]
  save('data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820"><rect width="1200" height="820" rx="48" fill="#191528"/><g font-family="Arial" fill="white" font-weight="bold"><text x="80" y="135" fill="#c7afff" font-size="44">QUIO · '+names[i]+'</text>'+text.match(/.{1,29}(?:\s|$)/g).map((l,k)=>'<text font-size="62" x="80" y="'+(265+k*93)+'">'+l+'</text>').join('')+'</g></svg>'),'Mostrador-'+names[i]+'.svg');break}
  case 'kit':kit();break
- case 'buy3':dest(targets[3],'Comprar mi placa · $499 MXN');break
- case 'trial1':case 'trial2':dest(targets[Number(k.slice(-1))],'Crear cuenta · '+(k==='trial1'?14:7)+' días gratis');break
+ case 'buy3':dest(outbound(3),'Comprar mi placa · $499 MXN');break
+ case 'trial1':case 'trial2':dest(outbound(Number(k.slice(-1))),'Crear cuenta · '+(k==='trial1'?14:7)+' días gratis');break
  case 'buy1':case 'plan199':case 'plan399':case 'plan699':{
  const r=k==='buy1',a=r?'Reactiva':({plan199:'Inicial',plan399:'Profesional',plan699:'Avanzado'})[k]
  modal('Contratar '+a+' · $'+(r?399:k.slice(4))+'/mes','<p>Entra a QUIO '+(r?'Reactiva':'Recompensas')+'. En tu panel, elige el plan '+a+' y confirma el pago en Stripe.</p>'+btn(r?'login1':'login2','Iniciar sesión para contratar')+'<p>¿Eres nuevo? Crea tu cuenta con '+(r?14:7)+' días de prueba '+(r?'':'del plan Inicial ' )+'sin tarjeta ni cobro automático.</p>'+btn(r?'trial1':'trial2','Crear mi cuenta'));D.lastElementChild.classList.add('light');break}
  case 'next':review();break
- case 'go':location.href=targets[i];break
+ case 'go':location.href=outbound(i);break
  case 'film':playFilm();break
  }}
 
@@ -172,13 +219,6 @@ function playFilm(){
 }
 D.addEventListener('close',()=>{if(!D.open)stopFilm()})
 
-
-document.addEventListener("click",e=>{
- if(!e.target.matches("#choices button"))return;
- let k=[...document.querySelectorAll("#choices button")].indexOf(e.target);
- for(let el of document.querySelectorAll("#choices button"))el.setAttribute("aria-pressed",String(el===e.target));
- document.querySelector("#advice").innerHTML=['<b>Reseñas</b> · Si te lo preguntan al pagar, coloca la placa junto a la caja. <a href="/resenas-google/">Ver placa →</a>','<b>Recompensas</b> · Para compras frecuentes, define cuántas visitas valen un premio. <a href="/recompensas/">Ver tarjeta →</a>','<b>Reactiva</b> · Si cada servicio tiene una fecha de regreso, organiza tus recordatorios. <a href="/reactiva/">Ver seguimiento →</a>'][k]
-})
 
 const drawer=$('drawer'),mobileView=matchMedia('(max-width: 760px)')
 $('openNav').addEventListener('click',()=>{

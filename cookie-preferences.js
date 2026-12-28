@@ -1,7 +1,7 @@
 /* QUIO | first-party preference manager. No external service is loaded by this file. */
 (() => {
   'use strict';
-  const KEY = 'quio_cookie_consent_v1', VERSION = 1, TTL = 180 * 86400000;
+  const KEY = 'quio_cookie_consent_v1', VERSION = 2, TTL = 180 * 86400000;
   const now = () => Date.now();
   let choice = null;
   const read = () => {
@@ -71,9 +71,9 @@
     panel.setAttribute('aria-labelledby','quio-cookie-title');
     panel.hidden=true;
     panel.innerHTML = `
-      <h2 tabindex="-1" id="quio-cookie-title" class="quio-cookie-title">Tu privacidad nos importa</h2>
+      <h2 tabindex="-1" id="quio-cookie-title" class="quio-cookie-title">Elige tus cookies</h2>
       <button type="button" class="quio-cookie-close" aria-label="Cerrar preferencias" hidden>×</button>
-      <p>Usamos tecnologías necesarias para el funcionamiento del sitio. Tú decides si permites la medición opcional de las interacciones con QUIO.</p>
+      <p>Usamos cookies necesarias. Si aceptas, también medimos de dónde llegan las visitas y cuáles terminan en registros o compras.</p>
       <p><a href="/cookies/">Política de cookies</a></p>
       <div class="quio-cookie-actions">
         <button type="button" class="quio-cookie-button quio-cookie-secondary" data-choice="necessary">Solo necesarias</button>
@@ -82,7 +82,7 @@
       <button type="button" class="quio-cookie-configure" aria-expanded="false" aria-controls="quio-cookie-options">Configurar preferencias</button>
       <div class="quio-cookie-options" id="quio-cookie-options" hidden>
         <div class="quio-cookie-setting"><div><strong>Necesarias</strong><small>Funcionamiento, seguridad y recordar tu elección.</small></div><span class="quio-cookie-required">Siempre activas</span></div>
-        <label class="quio-cookie-setting"><span><strong>Medición de uso</strong><small>Permite registrar clics de interacción en memoria local durante la visita. Por ahora no enviamos estas métricas a servicios de análisis externos.</small></span><input type="checkbox" aria-label="Permitir medición de uso"></label>
+        <label class="quio-cookie-setting"><span><strong>Medición de uso</strong><small>QUIO usa un identificador temporal para relacionar visitas y clics con registros y compras. Usamos Supabase y, para las placas, Stripe.</small></span><input type="checkbox" aria-label="Permitir medición de uso"></label>
         <button type="button" class="quio-cookie-button quio-cookie-save">Guardar preferencias</button>
       </div>`;
     document.body.append(panel);
@@ -114,3 +114,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount,{once:true});
   else mount();
 })();
+
