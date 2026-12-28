@@ -124,7 +124,37 @@ function qr(){
  }catch{$('plate').hidden=false;$('qr').textContent='Pega un enlace HTTPS de reseñas de Google o un enlace corto de Google Maps. No uses el nombre del negocio.'}
 }
 function save(href,name){let a=document.createElement('a');a.href=href;a.download=name;a.click()}
+async function guidePDF(){
+ const b=document.querySelector('[data-do=kit]')
+ if(b.disabled)return
+ if(!valid('goal')||!v('prize')||!v('shop')){
+   const field=!v('shop')?'shop':!valid('goal')?'goal':'prize'
+   $(field).focus();$(field).setCustomValidity('Completa tu tarjeta de ejemplo para descargar la guía.');$(field).reportValidity();$(field).setCustomValidity('');return
+ }
+ const shop=v('shop'),prize=v('prize'),goal=n('goal'),label=b.textContent
+ b.disabled=true;b.textContent='Preparando PDF…'
+ try{
+  const r=await fetch('/assets/ventas-b/mostrador-v1.json')
+  if(!r.ok)throw Error()
+  const {pdf,chars,font}=await r.json()
+  function field(text,x,y,w,size){
+   const letters=Array.from(text.normalize('NFC').replace(/\s+/gu,' '),ch=>chars[ch]||chars['?'])
+   const len=letters.reduce((a,c)=>a+c[1],0)
+   const scale=Math.min(size,w*1000/len)
+   return 'BT '+font+' '+scale.toFixed(3)+' Tf 0.098 0.078 0.173 rg 1 0 0 1 '+x+' '+(792-y)+' Tm <'+letters.map(c=>c[0]).join('')+'> Tj ET\n'
+  }
+  const draw=field(shop,118,238,320,13)+field(prize,118,265,320,13)+field(goal+' sellos',474,262,93,17)
+  const base=atob(pdf),start=base.indexOf('%CUSTOM')
+  if(start<0||draw.length>2048)throw Error()
+  const raw=base.slice(0,start)+draw.padEnd(2048,' ')+base.slice(start+2048)
+  const url=URL.createObjectURL(new Blob([Uint8Array.from(raw,c=>c.charCodeAt(0))],{type:'application/pdf'}))
+  save(url,'QUIO-Recompensas-Guia-de-mostrador.pdf')
+  setTimeout(()=>URL.revokeObjectURL(url),60000)
+ }catch{modal('No se pudo preparar el PDF','<p>Verifica tu conexión y vuelve a intentar la descarga.</p>'+btn('close','Cerrar'))}
+ finally{b.disabled=false;b.textContent=label}
+}
 function kit(){
+ if(i===2)return guidePDF()
  let content=['','1. Importa solo contactos con permiso de seguimiento. Define el intervalo por servicio.\n2. Revisa pendientes. Mensaje sugerido\nHola, [nombre]. Ya se acerca la fecha de [servicio]. ¿Te comparto horarios disponibles?\n3. Registra respuestas, citas y servicios realizados por separado. Respeta las bajas.',
  'Meta de '+v('goal')+' sellos. Premio sugerido — '+v('prize')+'.\n1. Define qué compras cuentan y explica las condiciones antes de registrar al cliente.\n2. En caja pregunta “¿Quieres acumular sellos con tu compra? Escanea nuestro QR y recibe la tarjeta por WhatsApp”.\n3. Escanea la tarjeta, registra la visita y confirma el canje al entregar el premio. Nunca premies reseñas.',
  '1. Prueba el NFC y el QR de la placa en tu mostrador.\n2. Invita a todos por igual. “¿Nos cuentas cómo te fue? Puedes acercar tu celular o escanear aquí para compartir tu experiencia en Google”.\n3. Respeta la decisión del cliente. No ofrezcas beneficios por opinar.'][i]
