@@ -34,15 +34,6 @@ function outbound(p){
  }catch{}
  return url
 }
-function fab(){
- const f=document.querySelector('.wa-fab')
- if(!f)return
- f.hidden=false
- const a=f.getBoundingClientRect();if(!a.width)return
- f.hidden=[...document.querySelectorAll('main button,main input,main a,footer,.bar.show')].some(x=>{if(x.matches('.screen,.offer a:not(.btn),.pick'))return false;let b=x.getBoundingClientRect();return b.right>a.left-3&&b.bottom>a.top-3&&b.top<a.bottom+3&&b.left<a.right+3})
-}
-for(let e of ['scroll','resize','load','quio:consent-change'])window.addEventListener(e,()=>requestAnimationFrame(fab),{passive:true})
-
 function track(event){
  if(event==='vista')meter(i,'vista')
  if(['plan199','plan399','plan699','buy1','buy3'].includes(event))meter(event==='buy1'?1:event==='buy3'?3:2,'intencion')
