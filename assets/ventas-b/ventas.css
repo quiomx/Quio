@@ -167,8 +167,8 @@ footer#contacto .legal{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;mar
 .quio-cookie-open .wa-fab,body:has(dialog[open],.sign[open]) .wa-fab,.wa-fab[hidden]{display:none}
 @media(max-width:900px){.wa-fab{right:12px;padding:11px;bottom:calc(14px + env(safe-area-inset-bottom))}.wa-fab span{display:none}body:has(.bar.show) .wa-fab{bottom:calc(90px + env(safe-area-inset-bottom))}}
 
-button.wa-fab{display:grid;place-items:center;position:fixed;width:48px;height:48px;min-width:48px;min-height:48px;box-sizing:border-box;padding:0;gap:0;border-radius:50%;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40}
-.wa-fab svg{height:27px;width:27px}
+button.wa-fab{display:grid;place-items:center;position:fixed;width:56px;height:56px;min-width:56px;min-height:56px;box-sizing:border-box;padding:0;gap:0;border-radius:50%;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40}
+.wa-fab svg{height:32px;width:32px}
 body.quio-cookie-open button.wa-fab,body:has(dialog[open]) button.wa-fab{display:none}
 @media(max-width:760px){body:has(.bar.show) button.wa-fab{bottom:calc(78px + env(safe-area-inset-bottom))}button.wa-fab{right:10px}footer{padding-bottom:78px}}
 .intro p{margin-bottom:24px}
