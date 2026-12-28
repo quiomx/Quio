@@ -65,7 +65,6 @@ function action(k){
  track(k)
  switch(k){
  case 'close':D.close();break
- case 'menu': modal('Elige tu destino',routes.map((r,j)=>'<a class="btn light" href="'+(preview?'#'+(r||'inicio'):'/'+(r?r+'/':''))+'">'+names[j]+'</a>').join('')+btn('login1','Entrar a Reactiva')+btn('login2','Entrar a Recompensas'));break
  case 'login1':dest('https://reactiva.quio.mx/acceso/','Acceso a Reactiva');break
  case 'login2':dest('https://recompensas.quio.mx/#acceso','Acceso a Recompensas');break
  case 'start':case 'wa':chat(k==='start');break
@@ -86,7 +85,7 @@ function action(k){
  case 'trial1':case 'trial2':dest(targets[Number(k.slice(-1))],'Crear cuenta · '+(k==='trial1'?14:7)+' días gratis');break
  case 'buy1':case 'plan199':case 'plan399':case 'plan699':{
  const r=k==='buy1',a=r?'Reactiva':({plan199:'Inicial',plan399:'Profesional',plan699:'Avanzado'})[k]
- modal('Contratar '+a+' · $'+(r?399:k.slice(4))+'/mes','<p>Completa la contratación desde tu cuenta de QUIO '+(r?'Reactiva':'Recompensas')+'. Revisa el precio y confirma el pago ahí.</p>'+btn(r?'login1':'login2','Iniciar sesión para contratar')+'<p>¿Eres nuevo? Crea tu cuenta con '+(r?14:7)+' días de prueba '+(r?'':'del plan Inicial ' )+'sin tarjeta ni cobro automático.</p>'+btn(r?'trial1':'trial2','Crear mi cuenta'));D.lastElementChild.classList.add('light');break}
+ modal('Contratar '+a+' · $'+(r?399:k.slice(4))+'/mes','<p>Entra a QUIO '+(r?'Reactiva':'Recompensas')+'. En tu panel, elige el plan '+a+' y confirma el pago en Stripe.</p>'+btn(r?'login1':'login2','Iniciar sesión para contratar')+'<p>¿Eres nuevo? Crea tu cuenta con '+(r?14:7)+' días de prueba '+(r?'':'del plan Inicial ' )+'sin tarjeta ni cobro automático.</p>'+btn(r?'trial1':'trial2','Crear mi cuenta'));D.lastElementChild.classList.add('light');break}
  case 'next':review();break
  case 'go':location.href=targets[i];break
  case 'film':playFilm();break
@@ -109,12 +108,12 @@ document.addEventListener('input',e=>{
 })
 document.addEventListener('click',e=>{
  let a=e.target.closest('a'),b=e.target.closest('[data-do]')
- if(b){action(b.dataset.do);return}
+ if(b){document.querySelector('.sign').open=false;action(b.dataset.do);return}
  if(!e.target.closest('.sign'))document.querySelector('details.sign')?.removeAttribute('open')
  if(!a)return
  let h=a.getAttribute('href')
  if(a.classList.contains('pick'))track('elegir_'+a.id)
- if(a.closest('.sign,footer')&&h.startsWith('https://')){e.preventDefault();document.querySelector('.sign').open=false;dest(h,'Iniciar sesión en '+a.textContent);return}
+ if(a.closest('.sign')&&h.startsWith('https://')){e.preventDefault();document.querySelector('.sign').open=false;dest(h,'Iniciar sesión en '+a.textContent);return}
  if(h.includes('wa.me')){e.preventDefault();return chat()}
  if(preview){
  e.preventDefault();D.close()
@@ -132,7 +131,7 @@ function updateBar(){
  const bar=document.querySelector('.bar'), hero=document.querySelector('.top .actions')
  if(!bar||!hero)return
  let other=[...document.querySelectorAll('.plan .btn, .band .btn, .tool [data-do=buy1]')].some(b=>{let rect=b.getBoundingClientRect();return rect.bottom>0&&rect.top<innerHeight})
- bar.classList.toggle('show',hero.getBoundingClientRect().bottom<0&&!other)
+ bar.classList.toggle('show',hero.getBoundingClientRect().bottom<0&&!other&&document.querySelector(".last").getBoundingClientRect().top>innerHeight)
 }
 window.addEventListener('scroll',updateBar,{passive:true})
 window.addEventListener('resize',updateBar)
@@ -180,3 +179,24 @@ document.addEventListener("click",e=>{
  for(let el of document.querySelectorAll("#choices button"))el.setAttribute("aria-pressed",String(el===e.target));
  document.querySelector("#advice").innerHTML=['<b>Reseñas</b> · Si te lo preguntan al pagar, coloca la placa junto a la caja. <a href="/resenas-google/">Ver placa →</a>','<b>Recompensas</b> · Para compras frecuentes, define cuántas visitas valen un premio. <a href="/recompensas/">Ver tarjeta →</a>','<b>Reactiva</b> · Si cada servicio tiene una fecha de regreso, organiza tus recordatorios. <a href="/reactiva/">Ver seguimiento →</a>'][k]
 })
+
+const drawer=$('drawer'),mobileView=matchMedia('(max-width: 760px)')
+$('openNav').addEventListener('click',()=>{
+ document.querySelector('.sign').open=false
+ drawer.showModal()
+ $('dismiss').focus()
+})
+drawer.addEventListener('click',e=>{
+ if(e.target.closest('a,button')||e.clientX<drawer.getBoundingClientRect().left)drawer.close()
+})
+function adaptLinks(){
+ if(!mobileView.matches)drawer.close()
+ document.querySelectorAll('footer .links').forEach(d=>{
+ d.open=!mobileView.matches
+ d.querySelector('summary').tabIndex=mobileView.matches?0:-1
+ })
+}
+mobileView.addEventListener('change',adaptLinks)
+adaptLinks()
+document.querySelectorAll('footer summary').forEach(s=>s.addEventListener('click',e=>{if(!mobileView.matches)e.preventDefault()}))
+document.addEventListener('focusin',e=>{if(!e.target.closest('.sign'))document.querySelector('.sign').open=false})
