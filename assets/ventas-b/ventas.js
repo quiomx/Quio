@@ -50,9 +50,18 @@ function meter(p, step) {
   try {
     if (!window.quioConsent?.allows('analytics')) return;
     if (!journey) journey = JSON.parse(sessionStorage.getItem('quio_visit') || 'null');
-    if (!journey || Date.now() - journey.t > 1800000) {
-      let u = new URLSearchParams(location.search),
-        source =
+    // Sólo las campañas del Perfil de Negocio. No guardar parámetros libres.
+    const u = new URLSearchParams(location.search);
+    const profile = u.get('utm_source') === 'google' && u.get('utm_medium') === 'organic' &&
+      u.get('utm_campaign') === 'perfil_google' && !u.has('gclid');
+    const entry = profile ? (u.get('utm_content') === 'producto' ? 'Perfil Google · Producto'
+      : u.get('utm_content') === 'publicacion' ? 'Perfil Google · Publicación'
+      : 'Perfil Google · Sitio') : '';
+    const changed = entry ? entry !== journey?.channel :
+      journey?.channel?.startsWith('Perfil Google · ') &&
+      (u.has('utm_source') || u.has('gclid') || u.has('fbclid'));
+    if (!journey || Date.now() - journey.t > 1800000 || changed) {
+      const source =
           u.get('utm_source') ||
           (u.has('gclid')
             ? 'google'
@@ -74,7 +83,7 @@ function meter(p, step) {
                 : source && !/quio\.mx$/.test(source)
                   ? 'Otros'
                   : 'Directo o desconocido';
-      journey = { id: crypto.randomUUID(), channel, t: Date.now() };
+      journey = { id: crypto.randomUUID(), channel: entry || channel, t: Date.now() };
       sent.clear();
     }
     journey.t = Date.now();
