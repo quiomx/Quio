@@ -2289,3 +2289,26 @@ body:has(dialog[open]) button.wa-fab {
 .rewardMath .scenario {
   margin-top: 14px;
 }
+
+/* Dos ondas breves por ciclo. La superficie de contacto permanece fija. */
+@media (prefers-reduced-motion: no-preference) {
+  button.wa-fab::before,
+  button.wa-fab::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border: 2px solid #00a86b;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    animation: quio-wa-onda 5.6s ease-out 1s infinite;
+  }
+  button.wa-fab::after { animation-delay: 1.46s; }
+  button.wa-fab:is(:hover, :focus-visible, :active)::before,
+  button.wa-fab:is(:hover, :focus-visible, :active)::after { animation: none; }
+  @keyframes quio-wa-onda {
+    0% { transform: scale(1); opacity: 0; }
+    4% { opacity: .54; }
+    29%, 100% { transform: scale(1.34); opacity: 0; }
+  }
+}
