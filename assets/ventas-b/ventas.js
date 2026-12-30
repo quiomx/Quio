@@ -374,7 +374,7 @@ function review() {
         n('goal') +
         ' sellos para obtener ' +
         esc(v('prize')) +
-        '.<br>Prueba del plan Inicial por 7 días sin tarjeta. ' +
+        '.<br>Prueba del plan Inicial por 14 días sin tarjeta. ' +
         (plan ? 'Plan sugerido al contratar: ' + plan + '.' : 'Consulta la capacidad antes de contratar.')
       : '',
     'Placa NFC y QR de 10 × 10 cm. $499 MXN con IVA, pago único. Entrega en Hermosillo sujeta a disponibilidad. Después del pago coordinamos la configuración por WhatsApp.',
