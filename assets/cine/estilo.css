@@ -157,3 +157,57 @@ body #cine.port button{font-size:13px;padding:9px}
 body #cine p{font-size:14px;color:#fff;padding:10px 15px}
 body:has(#cine[open]){overflow:hidden!important}
 @media(max-width:640px){body #cine:not(.port){width:97vw}}
+
+/* QUIO Midnight Editorial */
+@layer midnight{
+:root{--night:#101015;--panel:#1a1a22;--rule:#35353e;--lilac:#c8b5ff;--gold:#ffdb60;--paper:#f8f7f3;--ink:#19191f;--hair:#dfded8}
+html,body{background:var(--paper)!important;color:var(--ink)!important}
+body:before,header:before,.stage:before,.stage:after,.dark:before,.dark:after{display:none!important}
+header,header nav,.stage,.dark,#drawer,.sign div,.last,footer{background:var(--night)!important;color:var(--paper)!important;border-color:var(--rule)!important}
+header nav{border-bottom:1px solid var(--rule)!important}
+header :is(.mobile,.sign summary,.talk),#drawer button{border-color:#48484f!important;background:transparent!important;color:white!important;border-radius:10px!important}
+header .sign summary{border-radius:40px!important}
+header a.active,header a:hover,.sign a:hover{color:var(--lilac)!important}
+main h1{color:var(--paper)!important;letter-spacing:-.052em!important}
+main h1 em,.tag,.eyebrow,.eyebrow b{color:var(--lilac)!important}
+.tag,.eyebrow{letter-spacing:.075em!important;font-weight:750!important}
+:is(.stage,.dark) p{color:#d2d1d6!important}
+:is(.stage,.dark) .hint{color:#cdcdd3!important}
+main :is(.btn,.gold,.pick28,.touch),#action26{border-radius:9px!important;box-shadow:none!important;background:var(--ink)!important;color:white!important;border:0!important}
+main :is(.dark,.stage,.last,.pro25,.totals27,.offer28,.plate28,.lab,#localcase) :is(.btn,.gold,.pick28,.touch),main #action26{background:var(--gold)!important;color:#17161b!important}
+main #action26:hover{background:#ffe48a!important}
+main :is(.dark,.last) .secondary{background:transparent!important;border-color:#65656d!important;color:white!important;border-radius:9px!important}
+.play26{border:1px solid #42424b!important;border-radius:15px!important;background:var(--panel)!important;box-shadow:0 18px 40px #0003!important}
+.play26 .strip26{background:var(--panel)!important;color:var(--paper)!important}
+.play26 i{background:var(--gold)!important}
+.play26:hover{border-color:var(--gold)!important}
+.strip26:after{content:"";flex:1;max-width:62px;height:12px;margin-left:auto;background:repeating-linear-gradient(90deg,#797980 0 1px,transparent 1px 5px)}
+:is(.dark,.stage) :is(.quick,.explore26,.mathlink){color:#e3e2e6!important;text-underline-offset:4px!important}
+main .trust27,main .benefits,.local27,.incl27{background:#eeede8!important;color:var(--ink)!important;border-bottom:1px solid var(--hair)!important}
+main :is(.lens,.section,.origin24,.biz27){background:var(--paper)!important;color:var(--ink)!important}
+main h2{letter-spacing:-.045em!important;text-wrap:balance}
+main h2 em,.lens h2 em,.origin24 h2 em{font:italic 1.05em/1 Georgia,serif!important;color:#5c4394!important}
+main :is(.pickrow,.box,.tool,.tri article,.direct){background:white!important;color:var(--ink)!important;border:1px solid var(--hair)!important;border-radius:14px!important;box-shadow:none!important}
+main :is(.mar24,.pro25,.lab,.ticket,.totals27,.plate28,.offer28,#localcase){background:var(--panel)!important;color:white!important;box-shadow:none!important;border-radius:14px!important}
+main :is(.offer28,.plate28,.pro25) :is(p,h2,h3,small,b,.desc28,li){color:white!important}
+main :is(.plate28,.offer28) .free28{background:transparent!important;color:white!important;border-color:#81818a!important}
+main #calcular{background:#ebeae5!important;border-radius:14px!important}
+main .last{border-bottom:1px solid var(--rule)!important}
+main .section>h2,.lens>.wrap>h2{padding-top:18px!important;border-top:1px solid var(--hair)!important}
+@media(min-width:1000px){
+.stage>.wrap,.dark>.top,header nav.wrap{max-width:1240px!important;width:90%!important}
+.stage>.wrap,.dark>.top{grid-template-columns:1fr 1.08fr!important;gap:5%!important}
+.movie26{max-width:none!important;width:100%!important}
+}
+@media(max-width:760px){
+.tag,.eyebrow{font-size:10px!important}
+.actions{gap:8px!important}
+.top h1,.intro h1{margin-block:12px!important}
+.top .price{margin-top:12px!important}
+}
+}
+@layer midnight{
+.lab [data-service]{color:#f8f7f3!important;background:#303039!important;border-color:#646470!important}
+.lab [data-service][aria-pressed=true]{background:var(--lilac)!important;color:var(--night)!important}
+@media(max-width:760px){.strip26:after{display:none!important}.strip26{gap:9px!important}}
+}
