@@ -40,8 +40,8 @@
 #viewer button{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid #fff;background:#fff;border-radius:11px;min-height:46px;color:#422298;font:750 14px Manrope,sans-serif;padding:0 16px 0 10px;cursor:pointer;white-space:nowrap;flex:none}#viewer button b{font-weight:inherit}#viewer button:hover{background:#eae2ff;border-color:#d8c8ff}#viewer button:active{background:#d2c2ff}#viewer button:focus-visible{outline:3px solid #fff;outline-offset:3px}@media(min-width:761px){#viewer button b:before{content:"Volver al "}}
 #viewer a{min-height:42px;padding:10px 18px;font-size:14px}
 #viewer iframe{width:100%;height:calc(100vh - 68px);height:calc(100dvh - 68px);border:0}
-body:has(#viewer:not([hidden])){overflow:hidden}
-body:has(#viewer:not([hidden])) .wa-fab{display:none}
+body:has(#viewer[open]){overflow:hidden}
+body:has(#viewer[open]) .wa-fab{display:none}
 #preguntas summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px}#preguntas summary::-webkit-details-marker{display:none}#preguntas summary:after{content:'+';font-size:22px;color:var(--v);line-height:1}#preguntas details[open] summary:after{content:'−'}body button.wa-fab.obstructs{visibility:hidden}#preguntas{border-top:1px solid var(--line)}#preguntas .light{margin-top:20px}
 @media(max-width:900px){.goal,.half{grid-template-columns:1fr;gap:24px}.half{padding:30px}.half img{grid-row:1}.showcase{max-width:460px}.tri{gap:16px}.goal h2{max-width:22ch}}
 @media(max-width:760px){.tri{grid-template-columns:1fr;padding-bottom:35px;gap:24px}.tri article>div:last-child{padding:20px}.options{margin-top:18px;gap:6px}.options button{font-size:clamp(12px,3.2vw,15px);padding:12px 9px}.idea,.half{padding:22px}.idea .btn,.half a,.last .gold{width:100%}.device{border-radius:8px}.device+.device{border-radius:14px;outline-width:4px}#demos{padding-top:42px}.goal{padding:10px 0 38px}#viewer span{display:none}#viewer a,#viewer button{font-size:12px}#viewer a{padding:10px 12px}.top .secondary{padding:11px 9px}.dark .top{gap:18px}.showcase{width:95%}.top .alternatives{display:none}.top .hint{font-size:13px}.goal h2{font-size:29px}}
