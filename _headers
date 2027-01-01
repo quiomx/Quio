@@ -6,3 +6,11 @@
   X-Robots-Tag: noindex, nofollow, noarchive, noimageindex
 /jv-portada.jpg
   X-Robots-Tag: noindex, nofollow, noarchive, noimageindex
+/felino
+  X-Robots-Tag: noindex, nofollow, noarchive, noimageindex
+/felino/
+  X-Robots-Tag: noindex, nofollow, noarchive, noimageindex
+/felino.html
+  X-Robots-Tag: noindex, nofollow, noarchive, noimageindex
+/felino-media/*
+  X-Robots-Tag: noindex, nofollow, noarchive, noimageindex
